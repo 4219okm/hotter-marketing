@@ -1,0 +1,28 @@
+# 핫터 스레드 자동 게시: 화·목·토 오전 11:17 (KST)
+name: threads-post
+on:
+  schedule:
+    - cron: "17 2 * * 2,4,6"   # UTC 02:17 = KST 11:17
+  workflow_dispatch: {}          # Actions 탭에서 수동 실행 가능
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Post to Threads
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          IMAGE_BASE_URL: ${{ vars.IMAGE_BASE_URL }}
+        run: node threads-bot/post.mjs
+      - name: Save state
+        run: |
+          git config user.name "hotter-bot"
+          git config user.email "hotter-bot@users.noreply.github.com"
+          git add threads-bot/state.json
+          git commit -m "threads: posted $(date -u +%F)" || echo "nothing to commit"
+          git push
