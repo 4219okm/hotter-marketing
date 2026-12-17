@@ -18,8 +18,8 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           IMAGE_BASE_URL: ${{ vars.IMAGE_BASE_URL }}
-          # 시험 모드: 저장소 Variables에 LIVE=true 가 없으면 실제로 올리지 않고 올릴 글만 보여줘요
-          DRY_RUN: ${{ vars.LIVE != 'true' && '1' || '' }}
+          # 시험 모드: 저장소 Variables에 DRY_RUN=1 을 넣으면 실제로 올리지 않고 올릴 글만 보여줘요
+          DRY_RUN: ${{ vars.DRY_RUN }}
         run: node threads-bot/post.mjs
       - name: Save state
         run: |
