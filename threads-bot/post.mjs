@@ -59,9 +59,23 @@ console.log(`[${new Date().toISOString()}] 게시 대상 ${post.id} (${len}자)$
 if (DRY) { console.log('DRY_RUN: 실제로 올리지 않았어요.'); process.exit(0); }
 if (!TOKEN) throw new Error('THREADS_ACCESS_TOKEN 이 필요해요.');
 
-const container = await call(`${USER}/threads`, imageUrl
-  ? { media_type: 'IMAGE', image_url: imageUrl, text: post.text }
-  : { media_type: 'TEXT', text: post.text });
+// 이미지 주소가 실제로 열리는지 먼저 확인 (비공개 저장소 등으로 404면 글만 올림)
+if (imageUrl) {
+  try {
+    const r = await fetch(imageUrl, { method: 'HEAD' });
+    if (!r.ok) { console.log(`이미지를 열 수 없어요 (${r.status}). 글만 올려요.`); imageUrl = null; }
+  } catch (e) { console.log('이미지 확인 실패, 글만 올려요:', e.message); imageUrl = null; }
+}
+let container;
+try {
+  container = await call(`${USER}/threads`, imageUrl
+    ? { media_type: 'IMAGE', image_url: imageUrl, text: post.text }
+    : { media_type: 'TEXT', text: post.text });
+} catch (e) {
+  if (!imageUrl) throw e;
+  console.log('이미지 게시 준비 실패, 글만 다시 시도해요:', e.message);
+  container = await call(`${USER}/threads`, { media_type: 'TEXT', text: post.text });
+}
 console.log('컨테이너 생성:', container.id, '- 30초 기다린 뒤 게시해요.');
 await sleep(30000);
 const pub = await call(`${USER}/threads_publish`, { creation_id: container.id });
