@@ -12,3 +12,8 @@
 2. Variables: `IMAGE_BASE_URL` = `https://raw.githubusercontent.com/4219okm/hotter-marketing/main/site_src/static/img/sns/`
 3. Settings → Actions → General → Workflow permissions → Read and write
 4. 토큰 자동 갱신: Secrets에 `GH_PAT` (이 저장소 Secrets 읽기/쓰기 권한 fine-grained 토큰)
+
+## 시험 모드 (실제 게시 끄기)
+- 기본은 **시험 모드**예요. 실행해도 스레드에 올리지 않고, 실행 기록에 올릴 글만 보여줘요.
+- 실제로 올리려면: Settings → Secrets and variables → Actions → Variables → `LIVE` = `true`
+- 다시 끄려면 `LIVE` 변수를 지우거나 `false`로 바꾸면 돼요.
