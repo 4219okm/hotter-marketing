@@ -14,6 +14,6 @@
 4. 토큰 자동 갱신: Secrets에 `GH_PAT` (이 저장소 Secrets 읽기/쓰기 권한 fine-grained 토큰)
 
 ## 시험 모드 (실제 게시 끄기)
-- 기본은 **시험 모드**예요. 실행해도 스레드에 올리지 않고, 실행 기록에 올릴 글만 보여줘요.
-- 실제로 올리려면: Settings → Secrets and variables → Actions → Variables → `LIVE` = `true`
-- 다시 끄려면 `LIVE` 변수를 지우거나 `false`로 바꾸면 돼요.
+- 기본은 **실제 게시**예요.
+- 잠시 끄려면: Settings → Secrets and variables → Actions → Variables → `DRY_RUN` = `1` (실행 기록에 올릴 글만 보여줘요)
+- 다시 켜려면 `DRY_RUN` 변수를 지우면 돼요.
