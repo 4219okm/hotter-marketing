@@ -47,7 +47,7 @@ b{font-weight:500}
 .lead{max-width:26em;color:var(--g2)}
 .cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
 .dial{position:relative;aspect-ratio:1;background:var(--paper);display:grid;place-items:center}
-.dial::after{content:"fig. 00 — half & half, wood-fired";position:absolute;left:0;bottom:-28px;font-family:var(--num);font-size:12px;color:var(--g1)}
+.dial::after{content:"fig. 00 — half & half";position:absolute;left:0;bottom:-28px;font-family:var(--num);font-size:12px;color:var(--g1)}
 .spin{width:78%}
 .spin img{width:100%;border-radius:50%;filter:drop-shadow(0 34px 28px rgba(40,30,20,.22))}
 

@@ -14,8 +14,8 @@ OUT = pathlib.Path(os.environ.get("OUT", HERE.parent / "site")).resolve()
 Q = THEME == "quiet"
 M = THEME == "map"
 HERO_IMG, HERO_W = ("margherita", 720) if M else ("halfhalf", 900)
-# map 테마: 마르게리타 위 토핑 이름표 (x%, y%, 라벨, 설명) — 메뉴 설명(토마토·모차렐라·바질)과 화덕 도우에서만 가져옴
-_CO = [(57, 66, "BASIL", "바질", "l"), (64, 16, "MOZZARELLA", "모차렐라", ""), (40, 44, "TOMATO", "토마토 소스", "l"), (80, 84, "CRUST", "화덕 도우", "")]
+# map 테마: 마르게리타 위 토핑 이름표 (x%, y%, 라벨, 설명) — 메뉴 설명(토마토·모차렐라·바질)과 도우에서만 가져옴
+_CO = [(57, 66, "BASIL", "바질", "l"), (64, 16, "MOZZARELLA", "모차렐라", ""), (40, 44, "TOMATO", "토마토 소스", "l"), (80, 84, "CRUST", "쫄깃한 도우", "")]
 CALLOUTS = "".join(f'<span class="co {sd}" style="--x:{x}%;--y:{y}%"><i></i><b>{a}</b><small>{k}</small></span>' for x, y, a, k, sd in _CO) if M else ""
 D = json.loads((HERE / "data.json").read_text(encoding="utf-8"))
 URL = os.environ.get("SITE_URL", D["site_url"]).rstrip("/")
@@ -47,13 +47,13 @@ restaurant = {
     "@id": URL + "/#restaurant",
     "name": "핫터 (Pizzeria Hotter)",
     "alternateName": ["핫터", "Hotter", "피제리아 핫터", "Pizzeria Hotter"],
-    "description": "의정부역 6번 출구 도보 5분, 화덕피자와 파스타, 수제맥주와 내추럴 와인을 즐기는 의정부 피제리아. 1층은 바, 2층은 아늑한 다이닝 공간.",
+    "description": "의정부역 6번 출구 도보 5분, 수제 피자와 파스타, 수제맥주와 내추럴 와인을 즐기는 의정부 피제리아. 1층은 바, 2층은 아늑한 다이닝 공간.",
     "url": URL + "/",
     "image": [URL + "/img/og.jpg", URL + "/img/halfhalf.webp", URL + "/img/hero.webp"],
     "logo": URL + "/img/logo.png",
     "telephone": "+82-" + D["phone"].lstrip("0"),
     "priceRange": "₩10,000~₩25,000",
-    "servesCuisine": ["피자", "화덕피자", "파스타", "이탈리안", "양식", "수제맥주", "내추럴 와인"],
+    "servesCuisine": ["피자", "파스타", "이탈리안", "양식", "수제맥주", "내추럴 와인"],
     "address": {"@type": "PostalAddress", "streetAddress": "시민로122번길 26 1층, 2층", "addressLocality": D["address"]["locality"],
                 "addressRegion": D["address"]["region"], "addressCountry": "KR"},
     "geo": {"@type": "GeoCoordinates", "latitude": D["geo"]["lat"], "longitude": D["geo"]["lng"]},
@@ -77,7 +77,7 @@ def mins(t): h, m = t.split(":"); return int(h) * 60 + int(m)
 SIGS = [
     ("halfhalf", 900, 900, "하프앤하프 피자", "Half & Half", 20000, "고민될 땐 반반. 미트러버와 통감자처럼 두 가지 피자를 한 판에."),
     ("pulledpork", 720, 720, "풀드포크 BBQ 피자", "Pulled Pork BBQ", 21000, "24시간 수비드, 참나무 4시간 훈연. 연기를 마시는 수준의 훈연향."),
-    ("margherita", 720, 720, "마르게리타 피자", "Margherita", 18000, "토마토, 모차렐라, 바질. 화덕에서 구워 쫄깃한 도우의 기본."),
+    ("margherita", 720, 720, "마르게리타 피자", "Margherita", 18000, "토마토, 모차렐라, 바질. 쫄깃한 도우의 기본."),
     ("funghi", 900, 547, "버섯 크림 파스타", "Funghi Cream", 12000, "진한 크림소스에 버섯과 파슬리. 피자와 나눠 먹기 좋은 파스타."),
 ]
 sig_html = "\n".join(f'''<article class="sig glass{' wide' if k == 'funghi' else ''}">
@@ -123,8 +123,8 @@ ticks = "".join(ticks)
 hours_js = json.dumps({"hours": [{"days": h["days"], "open": h["open"], "close": h["close"], "lo": h["last_order"]} for h in D["hours"]],
                        "brk": [bk["start"], bk["end"]]}, ensure_ascii=False)
 
-TITLE = "핫터 Pizzeria Hotter | 의정부 화덕피자·파스타 맛집, 의정부역 수제맥주·와인"
-DESC = ("의정부역 6번 출구 도보 5분 의정부 피자 맛집 핫터. 화덕피자, 명란·크림 파스타, 수제맥주와 내추럴 와인. "
+TITLE = "핫터 Pizzeria Hotter | 의정부 피자·파스타 맛집, 의정부역 수제맥주·와인"
+DESC = ("의정부역 6번 출구 도보 5분 의정부 피자 맛집 핫터. 수제 피자, 명란·크림 파스타, 수제맥주와 내추럴 와인. "
         f"네이버 방문자 리뷰 {rs['visitor_reviews']}개 평점 {rs['score']}. 의정부 데이트·소개팅 코스, 1층 바 2층 다이닝.")
 
 verify = ""
@@ -140,7 +140,7 @@ page = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(TITLE)}</title>
 <meta name="description" content="{e(DESC)}">
-<meta name="keywords" content="의정부 맛집, 의정부역 맛집, 의정부 피자, 의정부 화덕피자, 의정부 파스타, 의정부 데이트, 의정부 소개팅, 의정부 피맥, 의정부 수제맥주, 의정부 와인바, 핫터, Pizzeria Hotter">
+<meta name="keywords" content="의정부 맛집, 의정부역 맛집, 의정부 피자, 의정부 파스타, 의정부 데이트, 의정부 소개팅, 의정부 피맥, 의정부 수제맥주, 의정부 와인바, 핫터, Pizzeria Hotter">
 <link rel="canonical" href="{URL}/">
 <meta name="robots" content="{"noindex, nofollow" if os.environ.get("NOINDEX") else "index, follow, max-image-preview:large"}">
 {verify}<meta property="og:type" content="restaurant">
@@ -178,7 +178,7 @@ page = f"""<!DOCTYPE html>
 <section class="hero">
   <div class="hero-txt">
     <p class="eyebrow"><span class="num">37.7373°N · 127.0484°E</span> 의정부역 6번 출구 · 도보 5분</p>
-    <h1><span class="h1-ko">의정부 화덕피자 · 파스타</span><span class="h1-en">{"pizzeria<br>hotter<em>.</em>" if Q else ("PIZZERIA<br>HOTTER<em>°</em>" if M else "Pizzeria<br>Hotter<em>.</em>")}</span></h1>
+    <h1><span class="h1-ko">의정부 피자 · 파스타</span><span class="h1-en">{"pizzeria<br>hotter<em>.</em>" if Q else ("PIZZERIA<br>HOTTER<em>°</em>" if M else "Pizzeria<br>Hotter<em>.</em>")}</span></h1>
     <p class="lead">천천히 구운 피자, 차갑게 따른 맥주, 고른 내추럴 와인. 1층은 바, 2층은 아늑한 다이닝.</p>
     <div class="cta">
       <a class="btn" href="{L['naver_booking']}" {ext}>네이버 예약</a>
@@ -202,14 +202,14 @@ page = f"""<!DOCTYPE html>
 <section class="sec about">
   <header class="sh"><span class="idx">01</span><span class="en">ABOUT</span><h2>Good For You!</h2></header>
   <div class="about-grid">
-    <p class="big-p">핫터는 의정부동 시민로 골목의 작은 피제리아예요. 화덕에서 구운 쫄깃한 도우, 명란·크림·오일 파스타, 그리고 다양한 수제맥주와 내추럴 와인.</p>
+    <p class="big-p">핫터는 의정부동 시민로 골목의 작은 피제리아예요. 직접 반죽한 쫄깃한 도우, 명란·크림·오일 파스타, 그리고 다양한 수제맥주와 내추럴 와인.</p>
     <p>빈티지한 1층 바와 가정집 같은 2층 덕분에 의정부 데이트, 소개팅, 친구와의 피맥 코스로 많이 찾아 주세요. 평일 점심에는 런치세트도 있어요.</p>
   </div>
   <div class="strip">
     <figure><img src="img/night.webp" alt="밤의 핫터 외관" loading="lazy" width="900" height="1200"><figcaption>1F · BAR</figcaption></figure>
     <figure><img src="img/wine.webp" alt="핫터 내추럴 와인과 램프" loading="lazy" width="900" height="1200"><figcaption>NATURAL WINE</figcaption></figure>
     <figure><img src="img/bottles.webp" alt="핫터 수제맥주 병" loading="lazy" width="900" height="1200"><figcaption>CRAFT BEER</figcaption></figure>
-    <figure><img src="img/crust.webp" alt="핫터 화덕피자 크러스트" loading="lazy" width="900" height="1200"><figcaption>CRUST</figcaption></figure>
+    <figure><img src="img/crust.webp" alt="핫터 피자 크러스트" loading="lazy" width="900" height="1200"><figcaption>CRUST</figcaption></figure>
   </div>
 </section>
 
@@ -226,7 +226,7 @@ page = f"""<!DOCTYPE html>
     <ol class="tl-steps">
       <li><span class="num">00–24h</span><b>수비드</b><p>향신료를 입힌 돼지고기를 저온에서 24시간.</p></li>
       <li><span class="num">24–28h</span><b>참나무 훈연</b><p>참나무로 4시간. 깊게 밴 훈연향.</p></li>
-      <li><span class="num">+ 화덕</span><b>찢고, 올리고, 굽기</b><p>결대로 찢어 BBQ 소스와 함께 화덕에서.</p></li>
+      <li><span class="num">+ 피자</span><b>찢고, 올리고, 굽기</b><p>결대로 찢어 BBQ 소스와 함께 피자 위로.</p></li>
     </ol>
   </div>
 </section>
@@ -257,7 +257,7 @@ page = f"""<!DOCTYPE html>
     <ul class="kw glass">{kw_html}</ul>
   </div>
   <div class="quotes">
-    <blockquote>의정부에서 가장 좋아하는 화덕피자집이에요. 신선하고 좋아요!</blockquote>
+    <blockquote>사장님도 친절하시고, 음식도 정말 맛있어요. 분위기도 좋아서 조용히 이야기 나누기 좋습니다.</blockquote>
     <blockquote>명란파스타는 비리거나 짜지 않고 감칠맛이 살아 있어서 계속 손이 갔어요.</blockquote>
     <blockquote>1, 2층 매장 분위기도 깔끔하고 예뻐서 데이트나 소개팅 코스로 강추해요.</blockquote>
   </div>
