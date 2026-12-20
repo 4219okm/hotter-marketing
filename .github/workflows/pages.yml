@@ -33,7 +33,7 @@ jobs:
           THEME: map
           OUT: ${{ github.workspace }}/_site
           # 나중에 자기 도메인을 연결하면 SITE_URL 변수만 바꾸면 됩니다.
-          SITE_URL: ${{ vars.SITE_URL || 'https://4219okm.github.io/hotter-marketing' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://www.hotter.kr' }}
         run: python3 build.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
