@@ -131,6 +131,7 @@ verify = ""
 if NAVER_VERIFY: verify += f'<meta name="naver-site-verification" content="{e(NAVER_VERIFY)}">\n'
 if GOOGLE_VERIFY: verify += f'<meta name="google-site-verification" content="{e(GOOGLE_VERIFY)}">\n'
 L = D["links"]
+ORDER = L['coupang_eats'].replace('&', '&amp;')  # 쿠팡이츠 온라인 주문
 ext = 'target="_blank" rel="noopener"'
 
 page = f"""<!DOCTYPE html>
@@ -182,6 +183,7 @@ page = f"""<!DOCTYPE html>
     <p class="lead">천천히 구운 피자, 차갑게 따른 맥주, 고른 내추럴 와인. 1층은 바, 2층은 아늑한 다이닝.</p>
     <div class="cta">
       <a class="btn" href="{L['naver_booking']}" {ext}>네이버 예약</a>
+      <a class="btn" href="{ORDER}" {ext}>Online Order</a>
       <a class="btn ghost" href="tel:{D['phone']}">전화 <span class="num">{D['phone']}</span></a>
       <a class="btn ghost" href="{L['naver_map']}" {ext}>길찾기 →</a>
     </div>
@@ -189,7 +191,7 @@ page = f"""<!DOCTYPE html>
   <div class="dial" aria-hidden="true">
     <svg viewBox="0 0 600 600" class="ticks">{ticks}<circle cx="300" cy="300" r="268" class="orbit"/><circle cx="300" cy="300" r="290" class="ring"/></svg>
     <div class="spin"><img src="img/cut/{HERO_IMG}.webp" alt="" width="{HERO_W}" height="{HERO_W}" fetchpriority="high">{CALLOUTS}</div>
-    <span class="dl t">{"MARGHERITA" if M else "HALF &amp; HALF"}</span><span class="dl r num">{"18,000" if M else "20,000"}</span><span class="dl b">WOOD-FIRED</span><span class="dl l">UIJEONGBU</span>
+    <span class="dl t">{"MARGHERITA" if M else "HALF &amp; HALF"}</span><span class="dl r num">{"18,000" if M else "20,000"}</span><span class="dl b">HAND-STRETCHED</span><span class="dl l">UIJEONGBU</span>
   </div>
   <dl class="stats">
     <div><dt>네이버 방문자 평점</dt><dd class="num">{rs['score']}</dd></div>
@@ -295,6 +297,7 @@ page = f"""<!DOCTYPE html>
       <div class="cta">
         <a class="btn" href="{L['naver_map']}" {ext}>네이버 지도에서 보기</a>
         <a class="btn ghost" href="{L['naver_booking']}" {ext}>네이버 예약</a>
+        <a class="btn ghost" href="{ORDER}" {ext}>Online Order (쿠팡이츠)</a>
       </div>
     </div>
   </div>
@@ -310,7 +313,7 @@ page = f"""<!DOCTYPE html>
   <p class="f-big">Good For You<em>!</em></p>
   <div class="f-row">
     <p><b>핫터 Pizzeria Hotter</b><br>{e(D['address']['road'])} · <span class="num">{D['phone']}</span></p>
-    <p class="sns"><a href="{L['instagram']}" {ext}>Instagram</a><a href="{L['threads']}" {ext}>Threads</a><a href="{L['naver_map']}" {ext}>Naver Place</a></p>
+    <p class="sns"><a href="{L['instagram']}" {ext}>Instagram</a><a href="{L['threads']}" {ext}>Threads</a><a href="{L['naver_map']}" {ext}>Naver Place</a><a href="{ORDER}" {ext}>Online Order</a></p>
   </div>
 </footer>
 <a class="float" href="{L['naver_booking']}" {ext}>예약하기</a>
