@@ -1,0 +1,121 @@
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf) format("truetype");font-display:swap}
+:root{
+  --bg:#140f0b;--bg2:#1d1610;--ink:#f6ecd8;--mute:#b9a990;--line:rgba(246,236,216,.14);
+  --red:#e2432a;--cheese:#f4c64e;--cream:#fff3c4;
+  --sans:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --disp:Anton,"Pretendard Variable",Impact,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.num{font-variant-numeric:tabular-nums}
+
+/* 상단 */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,40px);
+  background:rgba(20,15,11,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:400 18px/1 var(--disp);letter-spacing:.06em}
+.brand img{border-radius:50%}
+.top nav{display:flex;gap:clamp(12px,3vw,28px);font-size:14px;color:var(--mute)}
+.top nav a:hover{color:var(--ink)}
+
+/* 첫 화면: 치즈 영상 */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1d140d}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-1.5%)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,11,.55) 0%,rgba(20,15,11,.05) 35%,rgba(20,15,11,.15) 60%,var(--bg) 100%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:clamp(120px,22vh,220px);text-align:center;padding:0 20px}
+.kicker{font-size:13px;letter-spacing:.18em;color:var(--cheese);margin-bottom:10px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+h1 .en{display:block;font:400 clamp(64px,13vw,170px)/.9 var(--disp);letter-spacing:.01em;color:var(--ink);text-shadow:0 8px 40px rgba(0,0,0,.55)}
+h1 .ko{display:block;margin-top:14px;font-size:clamp(14px,1.8vw,17px);font-weight:500;color:var(--ink);opacity:.85;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--ink);opacity:.8;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* 링크 버튼 */
+.links{position:relative;z-index:2;margin:-40px auto 0;max-width:1100px;padding:0 clamp(16px,4vw,40px);
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lk{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;
+  background:rgba(29,22,16,.85);backdrop-filter:blur(8px);transition:transform .2s,border-color .2s,background .2s}
+.lk b{font-size:16px;font-weight:700}
+.lk small{font-size:12px;color:var(--mute)}
+.lk.main{background:var(--red);border-color:var(--red)}
+.lk.main small{color:#ffd9cf}
+.lk:hover{transform:translateY(-3px);border-color:var(--cheese)}
+.lk.main:hover{background:#f0533a}
+
+section{scroll-margin-top:70px}
+h2{display:flex;align-items:baseline;gap:14px;font-size:20px;font-weight:700;margin-bottom:34px}
+h2 span{font:400 clamp(44px,7vw,84px)/1 var(--disp);color:var(--cheese);letter-spacing:.01em}
+
+/* 메뉴 */
+.menu,.photos,.visit{max-width:1100px;margin:0 auto;padding:clamp(80px,12vw,140px) clamp(16px,4vw,40px) 0}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 48px}
+@media (max-width:980px){.mgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.mgrid{grid-template-columns:1fr}}
+.mcol h3{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:600;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.mcol h3 span{font:400 22px/1 var(--disp);letter-spacing:.04em;color:var(--ink)}
+.mcol ul{list-style:none}
+.mcol li{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:15.5px}
+.mcol li i{flex:1;border-bottom:1px dotted rgba(246,236,216,.25);transform:translateY(-4px)}
+.mcol .pr{font-variant-numeric:tabular-nums;color:var(--cheese);font-weight:600}
+.note{margin-top:26px;font-size:13px;color:var(--mute)}
+
+/* 사진 */
+.gset{margin-bottom:56px}
+.gset h3{font:400 18px/1 var(--disp);letter-spacing:.12em;color:var(--mute);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:12px}
+.grid figure{position:relative;overflow:hidden;border-radius:18px;background:var(--bg2)}
+.grid figure.wide{grid-column:span 2}
+.grid figure.tall{grid-row:span 2}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(1.05) contrast(1.03)}
+.grid figure:hover img{transform:scale(1.06)}
+.grid figcaption{position:absolute;left:12px;bottom:12px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:600;
+  background:rgba(20,15,11,.72);backdrop-filter:blur(6px)}
+
+/* 오시는 길: 시그널 */
+.vwrap{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.signal{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(80% 90% at 75% 40%,#2a1a10,#120d09 70%)}
+.signal svg{display:block;width:100%;height:auto}
+.signal .grid line{stroke:rgba(246,236,216,.05);stroke-width:1}
+.signal .street{fill:none;stroke:rgba(246,236,216,.12);stroke-width:22;stroke-linejoin:round;stroke-linecap:round}
+.signal .rail{stroke:rgba(246,236,216,.25);stroke-width:3;stroke-dasharray:14 10}
+.signal .ecg{fill:none;stroke:rgba(244,198,78,.18);stroke-width:2.5;stroke-linejoin:round}
+.signal .ecg-live{fill:none;stroke:var(--cheese);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;
+  stroke-dasharray:120 880;animation:run 3.2s linear infinite;filter:drop-shadow(0 0 6px rgba(244,198,78,.8))}
+@keyframes run{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.signal .from circle{fill:var(--ink)}
+.signal .dot{fill:var(--red);animation:beat 1.6s ease-in-out infinite;transform-origin:620px 210px}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.35)}24%{transform:scale(1)}36%{transform:scale(1.2)}48%{transform:scale(1)}}
+.signal .pulse{fill:none;stroke:var(--red);stroke-width:2;transform-origin:620px 210px;animation:ring 3.2s ease-out infinite;opacity:0}
+.signal .p2{animation-delay:1.07s}.signal .p3{animation-delay:2.13s}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(5.5);opacity:0}}
+.signal .lbl{fill:var(--ink);font:600 15px var(--sans)}
+.signal .lbl.big{font:400 30px var(--disp);letter-spacing:.06em;fill:var(--ink)}
+.signal .lbl.s{fill:var(--mute);font-size:13px;font-weight:500}
+.signal .bpm{fill:var(--cheese);font:600 14px var(--sans)}
+.vinfo .addr{font-size:19px;font-weight:700;line-height:1.45;margin-bottom:22px}
+.hours,.facts{list-style:none;border-top:1px solid var(--line)}
+.hours li,.facts li{display:grid;grid-template-columns:86px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours li span,.facts li span{color:var(--mute);font-size:13.5px}
+.hours li b{font-weight:600}
+.hours li small{grid-column:2;color:var(--mute);font-size:12.5px}
+.facts{margin-top:22px}
+.vbtn{margin-top:22px;display:grid}
+
+.foot{margin-top:clamp(90px,12vw,140px);padding:48px 20px 60px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13.5px}
+.foot img{margin:0 auto 16px;border-radius:50%}
+.foot .sns{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:18px;color:var(--ink)}
+.foot a:hover{color:var(--cheese)}
+
+@media (max-width:860px){
+  .links{grid-template-columns:1fr 1fr;margin-top:-30px}
+  .scroll-hint{display:none}
+  .links .lk:last-child{grid-column:span 2}
+  .vwrap{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .top nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hv{animation:none}
+  *{animation:none!important;transition:none!important}
+}

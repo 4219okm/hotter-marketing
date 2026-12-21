@@ -1,6 +1,6 @@
 name: Homepage (GitHub Pages)
 
-# site_src 가 바뀌면 D 시안(Pizza Map) 테마로 빌드해서 GitHub Pages에 올립니다.
+# site_src 가 바뀌면 v2 디자인(site_src/v2/build2.py)으로 빌드해서 GitHub Pages에 올립니다.
 on:
   push:
     branches: [main]
@@ -27,14 +27,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build site (theme = map)
-        working-directory: site_src
+      - name: Build site (v2)
+        working-directory: site_src/v2
         env:
-          THEME: map
           OUT: ${{ github.workspace }}/_site
           # 나중에 자기 도메인을 연결하면 SITE_URL 변수만 바꾸면 됩니다.
           SITE_URL: ${{ vars.SITE_URL || 'https://www.hotter.kr' }}
-        run: python3 build.py
+        run: python3 build2.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
