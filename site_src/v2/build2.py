@@ -15,12 +15,12 @@ e = lambda s: html.escape(str(s), quote=True)
 EXT = 'target="_blank" rel="noopener"'
 TODAY = datetime.date.today().isoformat()
 
-# 메뉴 설명 중 풀드포크 이야기는 빼고 이름과 가격만
+# 메뉴는 이름만 (가격·설명 없음)
 def menu_html():
     out = []
     for sec in D["menu"]:
         rows = "".join(
-            f'<li><span class="n">{e(n)}</span><i></i><span class="pr">{p:,}</span></li>'
+            f'<li><span class="n">{e(n)}</span></li>'
             for n, p, _desc in sec["items"])
         out.append(f'<div class="mcol"><h3><span>{e(sec["section_en"])}</span>{e(sec["section"])}</h3><ul>{rows}</ul></div>')
     return "".join(out)
@@ -64,7 +64,7 @@ ld = {
     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": [DAYMAP[x] for x in h["days"]],
                                    "opens": h["open"], "closes": "23:59" if h["close"] == "24:00" else h["close"]} for h in D["hours"]],
     "hasMenu": {"@type": "Menu", "hasMenuSection": [{"@type": "MenuSection", "name": s["section"], "hasMenuItem": [
-        {"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": p, "priceCurrency": "KRW"}} for n, p, _ in s["items"]]}
+        {"@type": "MenuItem", "name": n} for n, p, _ in s["items"]]}
         for s in D["menu"]]},
 }
 
@@ -74,6 +74,8 @@ ORDER = e(L["coupang_eats"])
 VERIFY = "".join(f'<meta name="{n}" content="{e(v)}">\n' for n, v in (
     ("naver-site-verification", os.environ.get("NAVER_SITE_VERIFICATION", "")),
     ("google-site-verification", os.environ.get("GOOGLE_SITE_VERIFICATION", ""))) if v)
+
+MAP_SVG = (pathlib.Path(__file__).parent / "map.svg").read_text(encoding="utf-8")
 
 page = f"""<!doctype html>
 <html lang="ko">
@@ -133,28 +135,10 @@ page = f"""<!doctype html>
 </section>
 
 <section id="visit" class="visit">
-  <h2><span>SIGNAL</span>오시는 길</h2>
+  <h2><span>FIND US</span>오시는 길</h2>
   <div class="vwrap">
     <figure class="signal" aria-label="의정부역 6번 출구에서 핫터까지 도보 5분">
-      <svg viewBox="0 0 800 520" role="img" aria-labelledby="sigt">
-        <title id="sigt">의정부역 6번 출구에서 핫터까지 신호가 이어지는 그림</title>
-        <defs>
-          <radialGradient id="glow"><stop offset="0" stop-color="#ff5a36" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a36" stop-opacity="0"/></radialGradient>
-          <linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#f4c64e" stop-opacity="0"/><stop offset=".7" stop-color="#f4c64e"/><stop offset="1" stop-color="#fff3c4"/></linearGradient>
-        </defs>
-        <g class="grid">{''.join(f'<line x1="0" y1="{y}" x2="800" y2="{y}"/>' for y in range(40, 520, 40))}{''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="520"/>' for x in range(40, 800, 40))}</g>
-        <path class="street" d="M40 380 L250 380 L250 210 L620 210"/>
-        <path class="rail" d="M40 450 L760 450"/><text class="lbl s" x="44" y="476">1호선 · 의정부역</text>
-        <path id="ecg" class="ecg" d="M110 380 H170 l10 -26 l12 56 l14 -88 l12 58 h18 L250 380 V300 l-18 -8 l36 -26 l-36 -18 l18 -8 V210 H330 l10 -26 l12 56 l14 -88 l12 58 h20 H440 l10 -26 l12 56 l14 -88 l12 58 h20 H620"/>
-        <path class="ecg-live" d="M110 380 H170 l10 -26 l12 56 l14 -88 l12 58 h18 L250 380 V300 l-18 -8 l36 -26 l-36 -18 l18 -8 V210 H330 l10 -26 l12 56 l14 -88 l12 58 h20 H440 l10 -26 l12 56 l14 -88 l12 58 h20 H620" pathLength="1000"/>
-        <g class="from"><circle cx="110" cy="380" r="7"/><text class="lbl" x="92" y="414">6번 출구</text></g>
-        <g class="to">
-          <circle class="pulse p1" cx="620" cy="210" r="18"/><circle class="pulse p2" cx="620" cy="210" r="18"/><circle class="pulse p3" cx="620" cy="210" r="18"/>
-          <circle cx="620" cy="210" r="60" fill="url(#glow)"/><circle class="dot" cx="620" cy="210" r="11"/>
-          <text class="lbl big" x="648" y="196">HOTTER</text><text class="lbl s" x="648" y="222">시민로122번길 26</text>
-        </g>
-        <text class="bpm num" x="560" y="490">약 309m · 도보 5분</text>
-      </svg>
+      {MAP_SVG}
     </figure>
     <div class="vinfo">
       <p class="addr">{e(D['address']['road'])}</p>
