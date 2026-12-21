@@ -22,9 +22,20 @@ img{display:block;max-width:100%}
 
 /* 첫 화면: 치즈 영상 */
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1d140d}
-.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:kb 18s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-1.5%)}}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,11,.55) 0%,rgba(20,15,11,.05) 35%,rgba(20,15,11,.15) 60%,var(--bg) 100%)}
+.slides,.hv{position:absolute;inset:0}
+.hv{animation:slide 20s linear infinite}
+.hv img{width:100%;height:100%;object-fit:cover;display:block}
+.s1 img{object-position:50% 60%}
+.s2{animation-delay:-15s}.s3{animation-delay:-10s}.s4{animation-delay:-5s}
+.s2 img{object-position:50% 55%}.s3 img{object-position:50% 45%}.s4 img{object-position:50% 40%}
+@keyframes slide{0%{opacity:1;transform:scale(1.1)}25%{opacity:1}30%{opacity:0;transform:scale(1)}95%{opacity:0;transform:scale(1.1)}100%{opacity:1;transform:scale(1.1)}}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:18px}
+.dots i{width:26px;height:3px;border-radius:2px;background:rgba(246,236,216,.28);overflow:hidden;position:relative}
+.dots i::after{content:"";position:absolute;inset:0;background:var(--cheese);transform:scaleX(0);transform-origin:left;animation:dot 20s linear infinite}
+.dots i:nth-child(2)::after{animation-delay:5s}.dots i:nth-child(3)::after{animation-delay:10s}.dots i:nth-child(4)::after{animation-delay:15s}
+@keyframes dot{0%{transform:scaleX(0)}25%{transform:scaleX(1);opacity:1}25.1%,100%{opacity:0}}
+@media (max-width:760px){.s1 img{object-position:50% 50%}}
+.shade{position:absolute;inset:0;background:radial-gradient(70% 38% at 50% 64%,rgba(20,15,11,.55),rgba(20,15,11,0)),linear-gradient(180deg,rgba(20,15,11,.55) 0%,rgba(20,15,11,.05) 35%,rgba(20,15,11,.15) 60%,var(--bg) 100%)}
 .hero-copy{position:absolute;left:0;right:0;bottom:clamp(120px,22vh,220px);text-align:center;padding:0 20px}
 .kicker{font-size:13px;letter-spacing:.18em;color:var(--cheese);margin-bottom:10px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 h1 .en{display:block;font:400 clamp(64px,13vw,170px)/.9 var(--disp);letter-spacing:.01em;color:var(--ink);text-shadow:0 8px 40px rgba(0,0,0,.55)}
@@ -116,6 +127,6 @@ h2 span{font:400 clamp(44px,7vw,84px)/1 var(--disp);color:var(--cheese);letter-s
   .grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
   .top nav{display:none}
 }
-@media (prefers-reduced-motion:reduce){.hv{animation:none}
+@media (prefers-reduced-motion:reduce){.hv{animation:none}.s2,.s3,.s4{display:none}
   *{animation:none!important;transition:none!important}
 }

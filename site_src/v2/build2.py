@@ -106,20 +106,26 @@ page = f"""<!doctype html>
 
 <main id="top">
 <section class="hero" aria-label="핫터">
-  <img class="hv" src="img/hero.webp" alt="" fetchpriority="high" aria-hidden="true">
+  <div class="slides" aria-hidden="true">
+    <picture class="hv s1"><source media="(max-width:760px)" srcset="img/hero_marg.webp"><img src="img/hero.webp" alt="" fetchpriority="high"></picture>
+    <picture class="hv s2"><img src="img/hero_pasta.webp" alt="" loading="lazy"></picture>
+    <picture class="hv s3"><img src="img/hero_beer.webp" alt="" loading="lazy"></picture>
+    <picture class="hv s4"><img src="img/hero_drink.webp" alt="" loading="lazy"></picture>
+  </div>
   <div class="shade"></div>
   <div class="hero-copy">
     <p class="kicker">의정부역 6번 출구 · 도보 5분</p>
     <h1><span class="en">PIZZERIA<br>HOTTER</span><span class="ko">의정부 피자 · 파스타 · 수제맥주 · 내추럴 와인</span></h1>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
   <a class="scroll-hint" href="#links" aria-label="아래로">SCROLL</a>
 </section>
 
 <section id="links" class="links" aria-label="바로가기">
-  <a class="lk main" href="{e(L['naver_booking'])}" {EXT}><b>네이버 예약</b><small>Reservation</small></a>
-  <a class="lk main" href="{ORDER}" {EXT}><b>Online Order</b><small>쿠팡이츠 주문</small></a>
-  <a class="lk" href="tel:{D['phone']}"><b>전화</b><small class="num">{D['phone']}</small></a>
-  <a class="lk" href="{e(L['naver_map'])}" {EXT}><b>길찾기</b><small>Naver Map</small></a>
+  <a class="lk main" href="{e(L['naver_booking'])}" {EXT}><b>Reservation</b><small>Naver Booking</small></a>
+  <a class="lk main" href="{ORDER}" {EXT}><b>Online Order</b><small>Coupang Eats</small></a>
+  <a class="lk" href="tel:{D['phone']}"><b>Call</b><small class="num">{D['phone']}</small></a>
+  <a class="lk" href="{e(L['naver_map'])}" {EXT}><b>Directions</b><small>Naver Map</small></a>
   <a class="lk" href="{e(L['instagram'])}" {EXT}><b>Instagram</b><small>@hotter_kr</small></a>
 </section>
 
@@ -149,7 +155,7 @@ page = f"""<!doctype html>
         <li><span>버스</span>한화생명입구 하차</li>
         <li><span>전화</span><a class="num" href="tel:{D['phone']}">{D['phone']}</a></li>
       </ul>
-      <div class="vbtn"><a class="lk main" href="{e(L['naver_map'])}" {EXT}><b>네이버 지도 열기</b><small>Directions</small></a></div>
+      <div class="vbtn"><a class="lk main" href="{e(L['naver_map'])}" {EXT}><b>Naver Map</b><small>Directions</small></a></div>
     </div>
   </div>
 </section>
