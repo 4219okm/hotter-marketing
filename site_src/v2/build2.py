@@ -25,21 +25,46 @@ def menu_html():
         out.append(f'<div class="mcol"><h3><span>{e(sec["section_en"])}</span>{e(sec["section"])}</h3><ul>{rows}</ul></div>')
     return "".join(out)
 
+# (파일, 화면에 보이는 이름, 칸 모양, 검색엔진과 화면 읽기용 사진 설명)
 GALLERY = [
-    ("PIZZA", [("g_margherita", "마르게리타", "tall"), ("g_pumpkin", "치즈 가득 한 판", "tall"),
-               ("g_halfpep", "하프앤하프", "wide"), ("g_meat", "토핑 가득 한 판", "wide")]),
-    ("PASTA · PLATES", [("g_creampasta", "크림 파스타", "wide"), ("g_funghipasta", "버섯 크림 파스타", "wide"),
-                        ("g_roastpumpkin", "플레이트", "wide"), ("g_salad", "샐러드", "wide")]),
-    ("BEER · WINE · DRINKS", [("g_peach", "한 잔", "tall"), ("g_wine", "내추럴 와인", "tall"), ("g_beers", "수제맥주", ""),
-                              ("g_bottles", "보틀", ""), ("g_cans", "캔 맥주 라인업", "wide")]),
+    ("PIZZA", [
+        ("g_margherita", "마르게리타", "tall", "토마토소스와 모차렐라, 바질을 올린 핫터 마르게리타 피자"),
+        ("g_pumpkin", "치즈 가득 한 판", "tall", "치즈를 가득 올리고 바질을 더한 핫터 피자 한 판"),
+        ("g_halfpep", "하프앤하프", "wide", "버섯과 페퍼로니를 반반 올린 핫터 하프앤하프 피자"),
+        ("g_meat", "토핑 가득 한 판", "wide", "고기와 페퍼로니 토핑을 가득 올린 핫터 피자")]),
+    ("PASTA · PLATES", [
+        ("g_creampasta", "크림 파스타", "wide", "바삭한 토핑과 치즈를 올린 핫터 크림 파스타"),
+        ("g_funghipasta", "버섯 크림 파스타", "wide", "버섯과 파슬리를 올린 핫터 버섯 크림 파스타"),
+        ("g_roastpumpkin", "플레이트", "wide", "크림소스에 구운 단호박을 담은 요리와 페일에일 맥주"),
+        ("g_salad", "샐러드", "wide", "토마토와 적양파, 바질을 올린 핫터 샐러드")]),
+    ("BEER · WINE · DRINKS", [
+        ("g_peach", "한 잔", "tall", "잔에 따른 복숭아 밀맥주와 맥주병"),
+        ("g_wine", "내추럴 와인", "tall", "잔에 따른 내추럴 와인과 와인병"),
+        ("g_beers", "수제맥주", "", "핫터에 진열된 수제맥주 네 병"),
+        ("g_bottles", "보틀", "", "잔에 따른 세종 맥주와 병맥주"),
+        ("g_cans", "캔 맥주 라인업", "wide", "헤이지 IPA 등 수제 캔맥주 네 캔")]),
 ]
+
+def webp_size(path):
+    """webp 가로세로 크기 (외부 라이브러리 없이 헤더에서 읽음)."""
+    b = path.read_bytes()[:30]
+    if b[12:16] == b"VP8 ":
+        return tuple(int.from_bytes(b[k:k + 2], "little") & 0x3FFF for k in (26, 28))
+    if b[12:16] == b"VP8L":
+        n = int.from_bytes(b[21:25], "little")
+        return (n & 0x3FFF) + 1, ((n >> 14) & 0x3FFF) + 1
+    return tuple(int.from_bytes(b[k:k + 3], "little") + 1 for k in (24, 27))  # VP8X
 
 def gallery_html():
     out = []
     for title, items in GALLERY:
-        figs = "".join(
-            f'<figure class="{cls}"><img src="img/{k}.webp" alt="핫터 {e(cap)}" loading="lazy" decoding="async"><figcaption>{e(cap)}</figcaption></figure>'
-            for k, cap, cls in items)
+        figs = ""
+        for k, cap, cls, alt in items:
+            w, h = webp_size(HERE / "img" / f"{k}.webp")
+            # 휴대폰에는 작은 사진(_s)을 보낸다
+            small = f'<source media="(max-width:480px)" srcset="img/{k}_s.webp">' if (HERE / "img" / f"{k}_s.webp").exists() else ""
+            figs += (f'<figure class="{cls}"><picture>{small}<img src="img/{k}.webp" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture>'
+                     f'<figcaption>{e(cap)}</figcaption></figure>')
         out.append(f'<div class="gset"><h3>{e(title)}</h3><div class="grid">{figs}</div></div>')
     return "".join(out)
 
@@ -50,6 +75,15 @@ def hours_html():
     return rows
 
 DAYMAP = {"Mo": "Monday", "Tu": "Tuesday", "We": "Wednesday", "Th": "Thursday", "Fr": "Friday", "Sa": "Saturday", "Su": "Sunday"}
+def ld_hours():
+    """검색엔진용 영업시간. 브레이크타임을 빼고 점심과 저녁으로 나눈다."""
+    b, out = D["break"], []
+    for h in D["hours"]:
+        close = "23:59" if h["close"] == "24:00" else h["close"]
+        for o, c in ((h["open"], b["start"]), (b["end"], close)):
+            out.append({"@type": "OpeningHoursSpecification", "dayOfWeek": [DAYMAP[x] for x in h["days"]], "opens": o, "closes": c})
+    return out
+
 ld = {
     "@context": "https://schema.org", "@type": "Restaurant", "@id": URL + "/#restaurant",
     "name": "핫터 Pizzeria Hotter", "alternateName": ["핫터", "Pizzeria Hotter", "HOTTER"],
@@ -61,8 +95,7 @@ ld = {
     "geo": {"@type": "GeoCoordinates", "latitude": D["geo"]["lat"], "longitude": D["geo"]["lng"]},
     "hasMap": L["naver_map"], "acceptsReservations": True,
     "sameAs": [L["instagram"], L["threads"], L["naver_map"]],
-    "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": [DAYMAP[x] for x in h["days"]],
-                                   "opens": h["open"], "closes": "23:59" if h["close"] == "24:00" else h["close"]} for h in D["hours"]],
+    "openingHoursSpecification": ld_hours(),
     "hasMenu": {"@type": "Menu", "hasMenuSection": [{"@type": "MenuSection", "name": s["section"], "hasMenuItem": [
         {"@type": "MenuItem", "name": n} for n, p, _ in s["items"]]}
         for s in D["menu"]]},
@@ -135,7 +168,7 @@ page = f"""<!doctype html>
 <section id="menu" class="menu">
   <h2><span>MENU</span>메뉴</h2>
   <div class="mgrid">{menu_html()}</div>
-  <p class="note">가격 단위 원. 메뉴와 가격은 매장 사정에 따라 바뀔 수 있어요.</p>
+  <p class="note">메뉴는 매장 사정에 따라 바뀔 수 있어요.</p>
 </section>
 
 <section id="photos" class="photos">
