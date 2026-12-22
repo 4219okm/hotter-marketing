@@ -168,7 +168,7 @@ page = f"""<!doctype html>
   <img src="img/logo.webp" alt="" width="56" height="56">
   <p>핫터 Pizzeria Hotter · {e(D['address']['road'])} · <a href="tel:{D['phone']}">{D['phone']}</a></p>
   <p class="sns"><a href="{e(L['instagram'])}" {EXT}>Instagram</a><a href="{e(L['threads'])}" {EXT}>Threads</a><a href="{e(L['naver_map'])}" {EXT}>Naver Place</a><a href="{ORDER}" {EXT}>Online Order</a></p>
-  <p class="credit">첫 화면은 AI로 만든 연출 영상입니다 · <a href="{VIDEO_SRC}" {EXT}>Video by Ryan Afrian / Vecteezy</a></p>
+  <p class="credit"><a href="{VIDEO_SRC}" {EXT}>Video by Ryan Afrian / Vecteezy</a></p>
 </footer>
 </body>
 </html>
