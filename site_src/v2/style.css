@@ -21,22 +21,17 @@ img{display:block;max-width:100%}
 .top nav a:hover{color:var(--ink)}
 
 /* 첫 화면: 치즈 영상 */
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1d140d}
-.slides,.hv{position:absolute;inset:0}
-.hv{animation:slide 20s linear infinite}
-.hv img{width:100%;height:100%;object-fit:cover;display:block}
-.s1 img{object-position:50% 60%}
-.s2{animation-delay:-15s}.s3{animation-delay:-10s}.s4{animation-delay:-5s}
-.s2 img{object-position:50% 55%}.s3 img{object-position:50% 45%}.s4 img{object-position:50% 40%}
-@keyframes slide{0%{opacity:1;transform:scale(1.1)}25%{opacity:1}30%{opacity:0;transform:scale(1)}95%{opacity:0;transform:scale(1.1)}100%{opacity:1;transform:scale(1.1)}}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:18px}
-.dots i{width:26px;height:3px;border-radius:2px;background:rgba(246,236,216,.28);overflow:hidden;position:relative}
-.dots i::after{content:"";position:absolute;inset:0;background:var(--cheese);transform:scaleX(0);transform-origin:left;animation:dot 20s linear infinite}
-.dots i:nth-child(2)::after{animation-delay:5s}.dots i:nth-child(3)::after{animation-delay:10s}.dots i:nth-child(4)::after{animation-delay:15s}
-@keyframes dot{0%{transform:scaleX(0)}25%{transform:scaleX(1);opacity:1}25.1%,100%{opacity:0}}
-@media (max-width:760px){.s1 img{object-position:50% 50%}}
-.shade{position:absolute;inset:0;background:radial-gradient(70% 38% at 50% 64%,rgba(20,15,11,.55),rgba(20,15,11,0)),linear-gradient(180deg,rgba(20,15,11,.55) 0%,rgba(20,15,11,.05) 35%,rgba(20,15,11,.15) 60%,var(--bg) 100%)}
-.hero-copy{position:absolute;left:0;right:0;bottom:clamp(120px,22vh,220px);text-align:center;padding:0 20px}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1d140d url(img/hero_bg.webp) 50% 50%/cover}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.hv img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
+video.hv{opacity:0;transition:opacity .5s}video.hv.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,11,.35) 0%,rgba(20,15,11,0) 22%,rgba(20,15,11,0) 48%,rgba(20,15,11,.62) 74%,var(--bg) 100%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:clamp(64px,10vh,110px);text-align:center;padding:0 20px}
+@media (min-aspect-ratio:1/1){.hero-copy{text-align:left;padding:0 clamp(24px,5vw,72px);bottom:clamp(76px,12vh,120px)}.hero-copy h1 .en{font-size:clamp(56px,8.4vw,132px)}.scroll-hint{display:none}
+  /* 세로 영상을 오른쪽에 크게 두고 왼쪽은 같은 색 배경으로 이어 준다 */
+  .hv,.hv img{object-position:50% 12%}
+  .hv{left:auto;right:0;width:min(64vw,118vh);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+  .shade{background:linear-gradient(90deg,rgba(20,15,11,.82) 0%,rgba(20,15,11,.7) 34%,rgba(20,15,11,0) 62%),linear-gradient(180deg,rgba(20,15,11,.25) 0%,rgba(20,15,11,0) 22%,rgba(20,15,11,0) 70%,var(--bg) 100%)}}
 .kicker{font-size:13px;letter-spacing:.18em;color:var(--cheese);margin-bottom:10px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 h1 .en{display:block;font:400 clamp(64px,13vw,170px)/.9 var(--disp);letter-spacing:.01em;color:var(--ink);text-shadow:0 8px 40px rgba(0,0,0,.55)}
 h1 .ko{display:block;margin-top:14px;font-size:clamp(14px,1.8vw,17px);font-weight:500;color:var(--ink);opacity:.85;text-shadow:0 2px 12px rgba(0,0,0,.6)}
@@ -118,6 +113,7 @@ h2 span{font:400 clamp(44px,7vw,84px)/1 var(--disp);color:var(--cheese);letter-s
 .foot img{margin:0 auto 16px;border-radius:50%}
 .foot .sns{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:18px;color:var(--ink)}
 .foot a:hover{color:var(--cheese)}
+.foot .credit{margin-top:22px;font-size:11.5px;opacity:.6}
 
 @media (max-width:860px){
   .links{grid-template-columns:1fr 1fr;margin-top:-30px}
@@ -127,6 +123,6 @@ h2 span{font:400 clamp(44px,7vw,84px)/1 var(--disp);color:var(--cheese);letter-s
   .grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
   .top nav{display:none}
 }
-@media (prefers-reduced-motion:reduce){.hv{animation:none}.s2,.s3,.s4{display:none}
+@media (prefers-reduced-motion:reduce){video.hv{display:none}
   *{animation:none!important;transition:none!important}
 }

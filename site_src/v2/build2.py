@@ -75,6 +75,9 @@ VERIFY = "".join(f'<meta name="{n}" content="{e(v)}">\n' for n, v in (
     ("naver-site-verification", os.environ.get("NAVER_SITE_VERIFICATION", "")),
     ("google-site-verification", os.environ.get("GOOGLE_SITE_VERIFICATION", ""))) if v)
 
+# 첫 화면 영상 출처 (Vecteezy 무료 라이선스: 출처 표시 필수, 지우지 말 것)
+VIDEO_SRC = "https://www.vecteezy.com/video/82483424-close-up-of-gooey-cheese-pizza-slice-with-steam"
+
 MAP_SVG = (pathlib.Path(__file__).parent / "map.svg").read_text(encoding="utf-8")
 
 page = f"""<!doctype html>
@@ -106,17 +109,17 @@ page = f"""<!doctype html>
 
 <main id="top">
 <section class="hero" aria-label="핫터">
-  <div class="slides" aria-hidden="true">
-    <picture class="hv s1"><source media="(max-width:760px)" srcset="img/hero_marg.webp"><img src="img/hero.webp" alt="" fetchpriority="high"></picture>
-    <picture class="hv s2"><img src="img/hero_pasta.webp" alt="" loading="lazy"></picture>
-    <picture class="hv s3"><img src="img/hero_beer.webp" alt="" loading="lazy"></picture>
-    <picture class="hv s4"><img src="img/hero_drink.webp" alt="" loading="lazy"></picture>
-  </div>
+  <picture class="hv"><source media="(max-aspect-ratio:1/1)" srcset="img/hero_m.webp"><img src="img/hero_w.webp" alt="" fetchpriority="high"></picture>
+  <video class="hv" id="hv" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <script>(function(){{var v=document.getElementById("hv"),q=matchMedia("(max-aspect-ratio:1/1)");
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    v.muted=true;v.addEventListener("playing",function(){{v.classList.add("on")}});
+    function set(){{v.src=q.matches?"video/cheese_m.mp4":"video/cheese_w.mp4";var p=v.play();if(p)p.catch(function(){{}})}}
+    set();if(q.addEventListener)q.addEventListener("change",set)}})()</script>
   <div class="shade"></div>
   <div class="hero-copy">
     <p class="kicker">의정부역 6번 출구 · 도보 5분</p>
     <h1><span class="en">PIZZERIA<br>HOTTER</span><span class="ko">의정부 피자 · 파스타 · 수제맥주 · 내추럴 와인</span></h1>
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
   <a class="scroll-hint" href="#links" aria-label="아래로">SCROLL</a>
 </section>
@@ -165,13 +168,14 @@ page = f"""<!doctype html>
   <img src="img/logo.webp" alt="" width="56" height="56">
   <p>핫터 Pizzeria Hotter · {e(D['address']['road'])} · <a href="tel:{D['phone']}">{D['phone']}</a></p>
   <p class="sns"><a href="{e(L['instagram'])}" {EXT}>Instagram</a><a href="{e(L['threads'])}" {EXT}>Threads</a><a href="{e(L['naver_map'])}" {EXT}>Naver Place</a><a href="{ORDER}" {EXT}>Online Order</a></p>
+  <p class="credit">첫 화면은 AI로 만든 연출 영상입니다 · <a href="{VIDEO_SRC}" {EXT}>Video by Ryan Afrian / Vecteezy</a></p>
 </footer>
 </body>
 </html>
 """
 
 OUT.mkdir(parents=True, exist_ok=True)
-for sub in ("img", "fonts"):
+for sub in ("img", "fonts", "video"):
     shutil.copytree(HERE / sub, OUT / sub, dirs_exist_ok=True)
 # 공용 파일 (파비콘, OG 이미지)
 st = HERE.parent / "static"
