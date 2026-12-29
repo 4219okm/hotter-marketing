@@ -37,7 +37,8 @@ function pickNext(posts, state) {
   let next = posts.find(p => !done.has(p.id));
   if (!next) { // 한 바퀴 다 돌았으면 가장 오래전에 올린 것부터 다시
     const recent = new Set(state.posted.slice(-10).map(p => p.id));
-    next = posts.find(p => !recent.has(p.id)) || posts[0];
+    const again = posts.filter(p => !p.once); // once: 공약처럼 한 번만 올릴 글
+    next = again.find(p => !recent.has(p.id)) || again[0];
   }
   return next;
 }
