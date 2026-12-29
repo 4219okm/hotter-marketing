@@ -8,7 +8,7 @@
 //   DRY_RUN=1             실제로 올리지 않고 무엇을 올릴지만 출력
 //
 // 동작: posts.json 에서 아직 안 올린 첫 게시물을 골라 올리고 state.json 에 기록한다.
-//       전부 올렸으면 처음부터 다시 돈다(같은 글이 최근 10개 안에 겹치지 않게).
+//       전부 올렸으면 가장 오래전에 올린 글부터 다시 돈다.
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -36,9 +36,8 @@ function pickNext(posts, state) {
   const done = new Set(state.posted.map(p => p.id));
   let next = posts.find(p => !done.has(p.id));
   if (!next) { // 한 바퀴 다 돌았으면 가장 오래전에 올린 것부터 다시
-    const recent = new Set(state.posted.slice(-10).map(p => p.id));
-    const again = posts.filter(p => !p.once); // once: 공약처럼 한 번만 올릴 글
-    next = again.find(p => !recent.has(p.id)) || again[0];
+    const last = id => state.posted.map(p => p.id).lastIndexOf(id);
+    next = [...posts].sort((a, b) => last(a.id) - last(b.id))[0];
   }
   return next;
 }
