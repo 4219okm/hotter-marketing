@@ -33,6 +33,9 @@ jobs:
           OUT: ${{ github.workspace }}/_site
           # 나중에 자기 도메인을 연결하면 SITE_URL 변수만 바꾸면 됩니다.
           SITE_URL: ${{ vars.SITE_URL || 'https://www.hotter.kr' }}
+          # 검색 등록용 확인 코드. Settings > Secrets and variables > Actions > Variables 에 넣으면 첫 화면에 들어갑니다.
+          NAVER_SITE_VERIFICATION: ${{ vars.NAVER_SITE_VERIFICATION }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: python3 build2.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
